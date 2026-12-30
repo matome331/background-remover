@@ -1,4 +1,4 @@
-<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GyOZIHohQEwkuoHRl8riDCcPyq1/5e3ox19zR32jboA='; style-src 'sha256-VaCqEOTtkQJ0KwaKadEQLyvt8ay9ELqOTo5lU9dsF2A='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name=referrer content=no-referrer><link rel=icon href="data:,"><title>背景透過ツール</title>
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fVsOkZP3Ko38jWFE2W/fckE2XrLFrpScls+hc/5YVzI='; style-src 'sha256-/VQxEFJhXujC48A6KgMdksuFo3YFQiLT5m3FJcDi4Wo='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name=referrer content=no-referrer><link rel=icon href="data:,"><title>背景透過ツール</title>
 <style>
 *{box-sizing:border-box}body{background:linear-gradient(135deg,#ffe4e1,#e0ffff) fixed;color:#4a4a4a;font:14px/1.65 'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;margin:0 auto;padding:16px;max-width:940px}h1{text-align:center;color:#f28baf;font-size:1.4rem;font-weight:900;margin:6px 0 18px}section{border-radius:18px;background:#ffffffdb;box-shadow:0 4px 15px #0000000a;padding:18px;border:1px solid white}main{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;margin-top:16px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button,select{background:white;border:1px solid #e4e5ed;color:#555369;padding:9px 14px;border-radius:24px;font:inherit;font-weight:bold;cursor:pointer}button:hover,button[aria-pressed=true]{background:#ffedf4;color:#ae416a;border-color:#f8b6cf}.blue,.pink{background:#7cbfe6;color:#173e55;border:none}.pink{background:#f28baf;color:#56233a;width:100%;padding:13px}small,#msg{color:#686879;font-size:12px}#screen{background:repeating-conic-gradient(#e4e7ef 0 25%,#fff 0 50%) 0/24px 24px;margin:14px 0;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:clamp(240px,42vh,440px);object-fit:contain;cursor:crosshair}input{accent-color:#e679a1}input[type=range]{width:100%;margin:12px 0}h2{font-size:16px;margin:0}label{display:block;margin:18px 0}output{float:right;color:#b34b73}#msg{margin-left:auto;overflow-wrap:anywhere}footer{text-align:center;padding:18px}hr{border:none;border-top:1px solid #eee;margin:18px 0}button:disabled{opacity:.5}#frame{flex:1;width:40px}progress{width:100%}@media(max-width:700px){main{grid-template-columns:1fr}section{padding:13px}body{padding:10px}canvas{height:260px}button,select{padding:8px 11px}}
 
@@ -72,6 +72,8 @@ header{padding:10px 0}h1{font-size:19px}section{padding:12px 14px}h2{font-size:1
 .popupTitle{justify-content:space-between}.inline0{--key:white}.inline1{--key:#00ed00}.inline2{--key:#ced3e5}#bg .inline3{background:#171923}#bg .inline4{background:#a2dcfa}#bg .inline5{background:#ffbed7}#screen{position:relative}
 #empty{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:94%;background:#fff;color:#435c76;border:1px dashed #7cbfe6;padding:12px 21px}
 #empty:hover{background:#eefaff}
+#still:not([hidden]){margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff1f6;color:#782349;font-size:14px}
+#still:not([hidden])~#png{background:#faa9c6;color:#45152b}
 </style>
 <header><h1>🐾 背景透過ツール</h1><button id=help aria-label="操作のヒント" aria-haspopup=dialog>?</button></header>
 <main>
@@ -93,6 +95,7 @@ header{padding:10px 0}h1{font-size:19px}section{padding:12px 14px}h2{font-size:1
 <div id=sampleHint role=status></div><div id=screen><canvas id=cv></canvas><button id=empty>＋ 画像を選択・ドロップ</button></div>
 <div class=row><button id=play aria-label="再生" title="再生"></button><input id=frame aria-keyshortcuts="ArrowLeft ArrowRight" title="一時停止中は ← → でコマ送り" aria-label=コマ type=range min=0 value=0><small id=count></small></div></section>
 <section class=save><h2><i>3</i>保存する</h2>
+<div id=still role=status hidden>1コマの静止画です。PNGで保存できます。動くはずの画像なら、元のGIFやAPNGを選び直してください。</div>
 <button class=pink id=save>↓ 透過動画を保存 <b>WebM</b></button><progress hidden id=bar></progress>
 <button id=apng>アニメを保存 <b>APNG</b></button>
 <button id=png>静止画を保存 <b>PNG</b></button><small id=note></small><hr><details id=settings><summary>細かく調整する</summary><div class=setting><div class=row><span id=tolName>色の許容範囲</span><span class=stepper><button type=button id=tvLess aria-label="色の許容範囲を減らす">‹</button><input id=tv aria-label="色の許容範囲の数値" type=text inputmode=decimal enterkeyhint=done autocomplete=off class=scrub title="クリックで入力・左右ドラッグで調整"><button type=button id=tvMore aria-label="色の許容範囲を増やす">›</button></span></div><input aria-labelledby=tolName id=tol type=range min=0 max=100 step=0.01 value=30></div><div class=setting><div class=row><span id=edgeName>フチ補正</span><span class=stepper><button type=button id=evLess aria-label="フチ補正を減らす">‹</button><input id=ev aria-label="フチ補正の数値%" type=text inputmode=decimal enterkeyhint=done autocomplete=off class=scrub title="クリックで入力・左右ドラッグで調整"><button type=button id=evMore aria-label="フチ補正を増やす">›</button></span></div><input aria-labelledby=edgeName id=edge type=range min=0 max=100 step=0.01 value=100></div><div class=setting><div class=row><span id=noiseName>微小ノイズ除去</span><span class=stepper><button type=button id=nvLess aria-label="微小ノイズ除去を減らす">‹</button><input id=nv aria-label="微小ノイズ除去の数値%" type=text inputmode=decimal enterkeyhint=done autocomplete=off class=scrub title="クリックで入力・左右ドラッグで調整"><button type=button id=nvMore aria-label="微小ノイズ除去を増やす">›</button></span></div><input aria-labelledby=noiseName id=noise type=range min=0 max=100 step=0.01 value=0></div><label><input id=clean type=checkbox> 背景の粒・端の線を除去</label><label><input id=sync type=checkbox> 前後のコマで隙間を補正</label><div class=row><button id=reset>初期値に戻す</button></div></details></section></main>
@@ -102,7 +105,7 @@ header{padding:10px 0}h1{font-size:19px}section{padding:12px 14px}h2{font-size:1
 <b>色の許容範囲</b><p>白背景の初期値は30です。背景が残るときは少し上げてください。白い髪が消えるときは下げてください。</p>
 <b>フチ補正</b><p>背景を黒にすると輪郭を確認しやすくなります。背景色は保存されません。</p>
 <b>微小ノイズ除去</b><p>小さな点が残るときは右へ。細かな飾りが消えるときは左へ。0でオフになります。</p><b>背景の粒・端の線を除去</b><p>輪郭の外に残る小さな点を抑えます。淡い線が消える場合は「細かく調整する」でオフにしてください。</p><b>隙間の補正</b><p>背景色が残った隙間をタップして追加透過。Ctrl＋Z（Mac は ⌘＋Z）で1つずつ戻し、Ctrl＋Y（Mac は ⇧⌘＋Z）でやり直せます。通常は輪郭の内側を残します。動きで背景の隙間が閉じるときだけ「前後のコマで隙間を補正」をお試しください。</p>
-<b>読み込み</b><p>GIF・APNG・PNG・WebP・JPEG。64 MB、3,000コマ、各辺8,192px、1コマ約1,677万画素、全コマ計6,400万画素まで。</p><b>保存</b><p>PC 版 Chrome・Edge 推奨。WebM は透過 VP9、音声なしです。APNGは2コマ以上で保存できます。GIFからの変換は無限ループです。</p></dialog>
+<b>読み込み</b><p>GIF・APNG・PNG・WebP・JPEG。64 MB、3,000コマ、各辺8,192px、1コマ約1,677万画素、全コマ計6,400万画素まで。</p><b>保存</b><p>PC 版 Chrome・Edge 推奨。WebM は透過 VP9、音声なしです。WebMとAPNGは2コマ以上で保存できます。GIFからの変換は無限ループです。</p></dialog>
 <script>
 const $=id=>document.getElementById(id),ctx=$('cv').getContext('2d',{willReadFrequently:true})
 let frames=[],w,h,pos=0,raw=false,timer,working=false
@@ -441,8 +444,9 @@ $('tol').oninput=$('edge').oninput=$('noise').oninput=adjust;$('reset').onclick=
 function lock(b){working=b;document.querySelectorAll('button,input,select').forEach(el=>el.disabled=b);historyButtons()
  const empty=!frames.length
  $('empty').hidden=b||!empty
- for(const id of ['play','frame','save','png','before','after','dropKey'])$(id).disabled=b||empty
- $('apng').disabled=b||frames.length<2
+ for(const id of ['png','before','after','dropKey'])$(id).disabled=b||empty
+ $('still').hidden=frames.length!==1
+ for(const id of ['save','apng','play','frame'])$(id).disabled=b||frames.length<2
  if(empty){$('frame').value=0;$('count').textContent='—'}
 }
 let plays=0
@@ -511,6 +515,11 @@ $('apng').onclick=async()=>{
  finally{bar.hidden=true;lock(false)}
 }
 
+function showDuration(){
+ if(frames.length<2)return
+ const ms=frames.reduce((sum,f)=>sum+f.ms,0)
+ $('msg').textContent+=' ｜ 1周 '+(ms/1000)+'秒'
+}
 async function load(f){
  if(!f||working)return
  sampleMode(false);stop();lock(true);frames=[];ctx.clearRect(0,0,w||0,h||0);$('note').textContent='';$('msg').textContent='読み込み中…'
@@ -521,7 +530,7 @@ async function load(f){
  let c=document.createElement('canvas'),g=c.getContext('2d');c.width=320;c.height=240
  let buf=Array.from({length:24},(_,i)=>{g.drawImage(pic,-(i%6)*320,-Math.floor(i/6)*240);return {img:g.getImageData(0,0,320,240),ms:80}})
  cache='';pins=[];undone=[];frames=buf;autoKey(buf);pos=0;w=$('cv').width=320;h=$('cv').height=240;$('frame').max=23
- $('msg').textContent=window.ImageDecoder?'サンプル ｜ 320 × 240 ｜ 24 コマ':'サンプル表示中 ｜ ファイル変換はPC版 Chrome / Edge でお試しください';adjust();start();return
+ $('msg').textContent=window.ImageDecoder?'サンプル ｜ 320 × 240 ｜ 24 コマ':'サンプル表示中 ｜ ファイル変換はPC版 Chrome / Edge でお試しください';showDuration();adjust();start();return
  }
  if(!window.ImageDecoder)throw Error('PC版 Chrome / Edge で開いてください')
  if(f.size>64*1024*1024)throw Error('64 MB 以下の画像を選んでください')
@@ -547,8 +556,8 @@ async function load(f){
  g.clearRect(0,0,c.width,c.height);g.drawImage(v,0,0);buf.push({img:g.getImageData(0,0,c.width,c.height),delay:delays[i],ms:delays[i]?Math.max(1,Math.round(1000*delays[i][0]/delays[i][1])):Math.max(1,Math.round(v.duration/1000)||100)})}finally{v.close()}}
  if(!buf.length)throw Error('読み込めませんでした')
  cache="";pins=[];undone=[];frames=buf;autoKey(buf);pos=0;w=$('cv').width=c.width;h=$('cv').height=c.height;$('frame').max=total-1
- $('msg').textContent=f.name.replace(/[\u202a-\u202e\u2066-\u2069]/g,'')+' ｜ '+w+' × '+h+' ｜ '+total+' コマ';adjust();start()
- }catch(e){pins=[];undone=[];frames=[];ctx.clearRect(0,0,w||0,h||0);$('count').textContent='';$('msg').textContent='読み込めませんでした。'+(e.name==='Error'?e.message:'別の画像を選んでください。')}finally{dec?.close();lock(false);$('save').disabled=$('png').disabled=!frames.length}
+ $('msg').textContent=f.name.replace(/[\u202a-\u202e\u2066-\u2069]/g,'')+' ｜ '+w+' × '+h+' ｜ '+total+' コマ';showDuration();adjust();start()
+ }catch(e){pins=[];undone=[];frames=[];ctx.clearRect(0,0,w||0,h||0);$('count').textContent='';$('msg').textContent='読み込めませんでした。'+(e.name==='Error'?e.message:'別の画像を選んでください。')}finally{dec?.close();lock(false)}
 }
 $('pick').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''}
 ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
@@ -566,7 +575,7 @@ function mux(rgb,alpha,times){
  return new Blob([header,E(0x18538067,info,tracks,...clusters)],{type:'video/webm'})
 }
 $('save').onclick=async()=>{
- if(!frames.length)return
+ if(working||frames.length<2)return
  sampleMode(false);stop();lock(true);$('note').textContent='動画を作成中…';let enc=[],error,bar=$('bar');bar.hidden=false;bar.value=0;bar.max=frames.length
  try{
  if(!window.VideoEncoder)throw Error('WebM 保存には PC版 Chrome / Edge が必要です')
